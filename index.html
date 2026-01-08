@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Supermercado online con productos frescos, ofertas y diseño responsive desarrollado con Flexbox y CSS Grid. Proyecto Davante.">
+
+    <title>Mercado | Tu tienda online</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+        <link rel="stylesheet" type="text/css" href="css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+
+    <script>
+    document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+      const url = new URL(link.href, window.location.origin);
+      url.searchParams.set('v', Date.now());
+      link.href = url.toString();
+    });
+    </script>
+
+    <!-- Conexión e inicialización del script externo JavaScript - MicroModal.js para las ventanas modales -->
+    <script src="https://unpkg.com/micromodal/dist/micromodal.min.js"></script>
+    <script>
+        MicroModal.init();
+    </script>
+
+  </head>
+
+  <body>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+      <defs>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="cart" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M8.5 19a1.5 1.5 0 1 0 1.5 1.5A1.5 1.5 0 0 0 8.5 19ZM19 16H7a1 1 0 0 1 0-2h8.491a3.013 3.013 0 0 0 2.885-2.176l1.585-5.55A1 1 0 0 0 19 5H6.74a3.007 3.007 0 0 0-2.82-2H3a1 1 0 0 0 0 2h.921a1.005 1.005 0 0 1 .962.725l.155.545v.005l1.641 5.742A3 3 0 0 0 7 18h12a1 1 0 0 0 0-2Zm-1.326-9l-1.22 4.274a1.005 1.005 0 0 1-.963.726H8.754l-.255-.892L7.326 7ZM16.5 19a1.5 1.5 0 1 0 1.5 1.5a1.5 1.5 0 0 0-1.5-1.5Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="favorites" viewBox="0 0 24 24">
+          <path d="M7.5 17.9905L12.5 15.8405L17.5 17.9905V5.04053H7.5V17.9905ZM6.9 20.4405C6.56667 20.5739 6.25 20.5447 5.95 20.353C5.65 20.1614 5.5 19.8822 5.5 19.5155V5.04053C5.5 4.49053 5.69583 4.01969 6.0875 3.62803C6.47917 3.23636 6.95 3.04053 7.5 3.04053H17.5C18.05 3.04053 18.5208 3.23636 18.9125 3.62803C19.3042 4.01969 19.5 4.49053 19.5 5.04053V19.5155C19.5 19.8822 19.35 20.1614 19.05 20.353C18.75 20.5447 18.4333 20.5739 18.1 20.4405L12.5 18.0405L6.9 20.4405Z"></path>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="star-solid" viewBox="0 0 15 15">
+          <path fill="currentColor" d="M7.953 3.788a.5.5 0 0 0-.906 0L6.08 5.85l-2.154.33a.5.5 0 0 0-.283.843l1.574 1.613l-.373 2.284a.5.5 0 0 0 .736.518l1.92-1.063l1.921 1.063a.5.5 0 0 0 .736-.519l-.373-2.283l1.574-1.613a.5.5 0 0 0-.283-.844L8.921 5.85l-.968-2.062Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="search" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M21.71 20.29L18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a1 1 0 0 0 1.42 0a1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 7-7a7 7 0 0 1-7 7Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="user" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M15.71 12.71a6 6 0 1 0-7.42 0a10 10 0 0 0-6.22 8.18a1 1 0 0 0 2 .22a8 8 0 0 1 15.9 0a1 1 0 0 0 1 .89h.11a1 1 0 0 0 .88-1.1a10 10 0 0 0-6.25-8.19ZM12 12a4 4 0 1 1 4-4a4 4 0 0 1-4 4Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="icon-facebook" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M22 12A10 10 0 1 0 10.9 21.9v-6.3H8V12h2.9V9.6c0-2.9 1.7-4.5 4.3-4.5c1.2 0 2.4.2 2.4.2v2.7h-1.4c-1.4 0-1.8.9-1.8 1.8V12h3.1l-.5 3.6h-2.6v6.3A10 10 0 0 0 22 12Z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="icon-instagram" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm0 2h10c1.6 0 3 1.4 3 3v10c0 1.6-1.4 3-3 3H7c-1.6 0-3-1.4-3-3V7c0-1.6 1.4-3 3-3zm5 2.9A5.1 5.1 0 1 0 17.1 10 5.1 5.1 0 0 0 12 4.9zm0 2A3.1 3.1 0 1 1 8.9 10 3.1 3.1 0 0 1 12 6.9zm5.5-.6a1 1 0 1 1-1-1a1 1 0 0 1 1 1z"/>
+        </symbol>
+        <symbol xmlns="http://www.w3.org/2000/svg" id="icon-twitter" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M22 5.8c-.8.3-1.6.5-2.5.6a4.3 4.3 0 0 0 1.9-2.4a8.4 8.4 0 0 1-2.7 1A4.2 4.2 0 0 0 11.1 8c0 .3 0 .6.1.8a11.8 11.8 0 0 1-8.5-4.3a4.3 4.3 0 0 0 1.3 5.7a4 4 0 0 1-1.9-.5v.1a4.3 4.3 0 0 0 3.4 4.2a4.3 4.3 0 0 1-1.9.1a4.3 4.3 0 0 0 4 3a8.5 8.5 0 0 1-5.2 1.8A9.3 9.3 0 0 1 2 18.8a12 12 0 0 0 6.5 1.9c7.8 0 12-6.5 12-12v-.5A8.6 8.6 0 0 0 22 5.8z"/>
+        </symbol>
+
+      </defs>
+    </svg>
+
+<!--  TOPBAR ==================== -->
+<div class="topbar">
+  <div class="topbar-container">
+    <div class="topbar-left">
+      <span class="city">Madrid</span>
+      <a href="#">Delivery</a>
+      <a href="#">Help</a>
+      <a href="#">Stores</a>
+    </div>
+    <div class="topbar-right">
+      <a href="tel:+34900123456" class="phone">+34 900 123 456</a>
+    </div>
+  </div>
+</div>
+
+<!--  HEADER MAIN ==================== -->
+<header class="main-header">
+  <div class="header-container">
+    <!-- Logo -->
+    <div class="logo">
+      <a href="index.html">
+        <img src="images/logo.png" alt="Adpunto Supermarket" />
+      </a>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar">
+      <input type="text" placeholder="Search for products..." />
+      <button type="submit">
+        <svg class="uni_header_icon" width="25" height="25"><use xlink:href="#search"></use></svg></button>
+    </div>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      <a href="login.html" class="action-link">
+        <svg class="uni_header_icon" width="25" height="25"><use xlink:href="#user"></use></svg>
+        <span>Sign In</span>
+      </a>
+      <a href="wishlist.html" class="action-link">
+        <svg class="uni_header_icon" width="25" height="25"><use xlink:href="#favorites"></use></svg>
+        <span>Favorites</span>
+      </a>
+      <a href="cart.html" class="action-link cart">
+        <svg class="uni_header_icon" width="25" height="25"><use xlink:href="#cart"></use></svg>
+        <span>Cart</span>
+        <span class="cart-count">2</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!--  CATEGORY MENU ==================== -->
+<nav class="category-nav">
+  <ul class="category-menu">
+    <li><a href="#">Ofertas Especiales</a></li>
+    <li><a href="#">Frutas y Verduras</a></li>
+    <li><a href="#">Carne y Aves</a></li>
+    <li><a href="#">Productos Lácteos</a></li>
+    <li><a href="#">Bebidas</a></li>
+  </ul>
+</nav>
+
+<!--  BANNER BLOCKS ==================== -->
+<section class="banner-blocks container">
+  <div class="banner-item">
+    <div class="main-swiper swiper">
+      <div class="swiper-wrapper">
+        
+        <div class="swiper-slide banner-item">
+          <div class="banner-content">
+            <div class="categories">100% Natural</div>
+            <h3 class="banner-title">Batidos y Zumos Naturales</h3>
+            <p class="banner-text">
+              Disfruta del sabor auténtico de frutas frescas, sin azúcares añadidos. Perfectos para empezar el día con energía.
+            </p>
+            <a href="#" class="button button--outline">Comprar Ahora</a>
+          </div>
+          <div class="banner-image">
+            <img src="images/product-thumb-1.png" alt="Batido natural de frutas frescas">
+          </div>
+        </div>
+
+        <div class="swiper-slide banner-item">
+          <div class="banner-content">
+            <div class="categories">100% Natural</div>
+            <h3 class="banner-title">Salsa de Tomate Artesanal</h3>
+            <p class="banner-text">
+              Elaborada con tomates maduros y especias seleccionadas. Ideal para pastas, pizzas y tus platos favoritos.
+            </p>
+            <a href="#" class="button button--outline">Ver Colección</a>
+          </div>
+          <div class="banner-image">
+            <img src="images/product-thumb-2.png" alt="Salsa de tomate artesanal">
+          </div>
+        </div>
+
+      </div>
+
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+
+<!--  TRENDING SECTIONS ==================== -->
+<section class="trending-section container">
+  <div class="trending-header">
+    <h2 class="section-title">Productos Destacados</h2>
+
+    <div class="trending-tabs">
+      <button class="tab-btn active" data-tab="tab-new">Novedades</button>
+      <button class="tab-btn" data-tab="tab-best">Más Vendidos</button>
+      <button class="tab-btn" data-tab="tab-popular">Populares</button>
+    </div>
+  </div>
+
+  <div class="product-grid tab-content active" id="tab-new" >
+    <div class="product-card">
+      <div class="product-image">
+        <div class="product-rating">
+          <svg class="star"><use href="#star-solid"></use></svg>
+          <span>4.8</span>
+        </div>
+        <img src="images/products/frutas/product-1.webp" alt="Naranjas frescas" />
+        <div class="product-preview">
+          <a href="#" onclick="MicroModal.show('modal-product')" class="product-view-btn">Ver producto</a>
+        </div>
+      </div>
+      <div class="product-content">
+        <h3 class="product-name">Naranjas frescas</h3>
+        <div class="product-weight">Frutas · 1 kg</div>
+        <div class="product-bottom">
+          <span class="product-price">€ 2,40</span>
+          <button class="product-cart" aria-label="Añadir al carrito">
+            <svg width="25" height="25"><use xlink:href="#cart"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <div class="product-rating">
+          <svg class="star"><use href="#star-solid"></use></svg>
+          <span>4.9</span>
+        </div>
+        <img src="images/products/frutas/product-2.webp" alt="Tomates pera" />
+        <div class="product-preview">
+          <a href="#" onclick="MicroModal.show('modal-product')" class="product-view-btn">Ver producto</a>
+        </div>
+      </div>
+      <div class="product-content">
+        <h3 class="product-name">Tomates pera</h3>
+        <div class="product-weight">Verduras · 1 kg</div>
+        <div class="product-bottom">
+          <span class="product-price">€ 1,85</span>
+          <button class="product-cart" aria-label="Añadir al carrito">
+            <svg width="25" height="25"><use xlink:href="#cart"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <div class="product-rating">
+          <svg class="star"><use href="#star-solid"></use></svg>
+          <span>4.5</span>
+        </div>
+        <img src="images/products/carne/product-1.webp" alt="Pechuga de pollo" />
+        <div class="product-preview">
+          <a href="#" onclick="MicroModal.show('modal-product')" class="product-view-btn">Ver producto</a>
+        </div>
+      </div>
+      <div class="product-content">
+        <h3 class="product-name">Pechuga de pollo</h3>
+        <div class="product-weight">Carne · 1 kg</div>
+        <div class="product-bottom">
+          <span class="product-price">€ 6,90</span>
+          <button class="product-cart" aria-label="Añadir al carrito">
+            <svg width="25" height="25"><use xlink:href="#cart"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <div class="product-rating">
+          <svg class="star"><use href="#star-solid"></use></svg>
+          <span>4.8</span>
+        </div>
+        <img src="images/products/frutas/product-3.webp" alt="Piña natural" />
+        <div class="product-preview">
+          <a href="#" onclick="MicroModal.show('modal-product')" class="product-view-btn">Ver producto</a>
+        </div>
+      </div>
+      <div class="product-content">
+        <h3 class="product-name">Piña natural</h3>
+        <div class="product-weight">Frutas · unidad</div>
+        <div class="product-bottom">
+          <span class="product-price">€ 3,20</span>
+          <button class="product-cart" aria-label="Añadir al carrito">
+            <svg width="25" height="25"><use xlink:href="#cart"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+<!--  CATEGORY SECTIONS ==================== -->
+<section class="category-section container">
+  <div class="category-header">
+    <h2 class="section-title">Compra por Categorías</h2>
+    <p class="section-subtitle">Encuentra todo lo que necesitas para tu hogar y cocina</p>
+  </div>
+
+  <div class="category-grid">
+    <div class="category-card card-1"><h3>Frutas y Verduras</h3></div>
+    <div class="category-card card-2"><h3>Bebidas</h3></div>
+    <div class="category-card card-3"><h3>Lácteos</h3></div>
+    <div class="category-card card-4"><h3>Recién Llegado</h3></div>
+    <div class="category-card card-5"><h3>Carnicería</h3></div>
+  </div>
+</section>
+
+
+<!--  PRODUCT GRID ==================== -->
+<section class="product container">
+  <div class="product-header">
+    <h2 class="section-title">Productos Destacados</h2>
+    <p class="section-subtitle">Selección especial de nuestros productos más populares</p>
+  </div>
+
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-image">
+        <div class="product-rating">
+          <svg class="star"><use href="#star-solid"></use></svg>
+          <span>4.8</span>
+        </div>
+        <img src="images/products/frutas/product-5.webp" alt="Frambuesas" />
+        <div class="product-preview">
+          <a href="#" onclick="MicroModal.show('modal-product')" class="product-view-btn">Ver producto</a>
+        </div>
+      </div>
+      <div class="product-content">
+        <h3 class="product-name">Frambuesas</h3>
+        <div class="product-weight">bandeja 300 g</div>
+        <div class="product-bottom">
+          <span class="product-price">€ 2,90</span>
+          <button class="product-cart">
+            <svg width="25" height="25"><use xlink:href="#cart"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <div class="product-rating">
+          <svg class="star"><use href="#star-solid"></use></svg>
+          <span>4.2</span>
+        </div>
+        <img src="images/products/frutas/product-4.webp" alt="Fresas" />
+        <div class="product-preview">
+          <a href="#" onclick="MicroModal.show('modal-product')" class="product-view-btn">Ver producto</a>
+        </div>
+      </div>
+      <div class="product-content">
+        <h3 class="product-name">Fresas</h3>
+        <div class="product-weight">caja 400 g</div>
+        <div class="product-bottom">
+          <span class="product-price">€ 3,20</span>
+          <button class="product-cart">
+            <svg width="25" height="25"><use xlink:href="#cart"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <div class="product-rating">
+          <svg class="star"><use href="#star-solid"></use></svg>
+          <span>4.5</span>
+        </div>
+        <img src="images/products/frutas/product-3.webp" alt="Piña" />
+        <div class="product-preview">
+          <a href="#" onclick="MicroModal.show('modal-product')" class="product-view-btn">Ver producto</a>
+        </div>
+      </div>
+      <div class="product-content">
+        <h3 class="product-name">Piña Tropical</h3>
+        <div class="product-weight">unidad (aprox. 1,2 kg)</div>
+        <div class="product-bottom">
+          <span class="product-price">€ 2,80</span>
+          <button class="product-cart">
+            <svg width="25" height="25"><use xlink:href="#cart"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <div class="product-rating">
+          <svg class="star"><use href="#star-solid"></use></svg>
+          <span>4.9</span>
+        </div>
+        <img src="images/products/frutas/product-2.webp" alt="Tomates" />
+        <div class="product-preview">
+          <a href="#" onclick="MicroModal.show('modal-product')" class="product-view-btn">Ver producto</a>
+        </div>
+      </div>
+      <div class="product-content">
+        <h3 class="product-name">Tomates Rama</h3>
+        <div class="product-weight">1 kg</div>
+        <div class="product-bottom">
+          <span class="product-price">€ 1,99</span>
+          <button class="product-cart">
+            <svg width="25" height="25"><use xlink:href="#cart"></use></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  DISCOUNT ==================== -->
+<section class="discount-section container">
+  <div class="discount-wrapper">
+    <div class="discount-content">
+      <div class="discount-text">
+        <h2 class="section-title">
+          Obtén un <span class="highlight">25% de Descuento</span> en tu primera compra
+        </h2>
+        <p>
+          Regístrate y disfruta de ofertas exclusivas, productos frescos y promociones semanales pensadas para ti.
+        </p>
+      </div>
+
+      <form class="discount-form">
+        <div class="form-group">
+          <label for="name">Nombre</label>
+          <input type="text" id="name" name="name" placeholder="Tu nombre">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com">
+        </div>
+
+        <div class="form-checkbox">
+          <label>
+            <input type="checkbox" id="subscribe" name="subscribe">
+            Deseo suscribirme al boletín de noticias
+          </label>
+        </div>
+
+        <button type="submit" class="button button--dark">Enviar</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<!--  PROMO SECTION ==================== -->
+<section class="app-promo-section">
+  <div class="app-promo-wrapper">
+    <div class="app-promo-container">
+
+      <div class="app-promo-image">
+        <img src="images/phone.png" alt="Aplicación Mercado" />
+      </div>
+
+      <div class="app-promo-content">
+        <h2 class="app-title">Compra más rápido con la App de Mercado</h2>
+        <p class="app-description">
+          Descubre la forma más cómoda de hacer tus compras. Encuentra tus productos favoritos, recibe ofertas exclusivas y gestiona tus pedidos desde cualquier lugar con nuestra aplicación móvil.
+        </p>
+        <div class="app-download-buttons">
+          <a href="#"><img src="images/app-store.jpg" alt="Descargar en App Store" /></a>
+          <a href="#"><img src="images/google-play.jpg" alt="Disponible en Google Play" /></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!--  SUBSCRIBE SECTION==================== -->
+<section class="subscribe-block">
+  <div class="subscribe-container">
+    <div class="subscribe-row">
+      
+      <div class="subscribe-col content">
+        <div class="subscribe-content state-default">
+          <h3 class="subscribe-title">Suscríbete a nuestro boletín</h3>
+          <p class="subscribe-text">
+            Cada semana compartimos novedades, recetas saludables y consejos útiles para tu día a día.
+          </p>
+        </div>
+
+        <div class="subscribe-content state-error" hidden>
+          <h3 class="subscribe-title">Algo ha salido mal. ¿Tu email está bien escrito?</h3>
+          <p class="subscribe-text">Vuelve a intentarlo, por favor.</p>
+        </div>
+
+        <div class="subscribe-content state-success" hidden>
+          <h3 class="subscribe-title">Solo falta confirmar tu suscripción</h3>
+          <p class="subscribe-text">
+            Te hemos enviado un correo de confirmación. Revisa tu bandeja de entrada en unos minutos.
+          </p>
+        </div>
+      </div>
+
+      <div class="subscribe-col form">
+        <form class="subscribe-form" novalidate>
+          <div class="form-row">
+            <div class="form-col input">
+              <div class="input-wrapper">
+                <input type="email" id="subscribe-email" name="email" placeholder="tucorreo@ejemplo.com" required>
+                <button type="button" class="clear-input" title="Borrar campo">&times;</button>
+              </div>
+              <div class="input-error" hidden>El formato del correo no es válido</div>
+            </div>
+
+            <div class="form-col btn">
+              <button type="submit" class="button button--primary">Suscribirme</button>
+            </div>
+          </div>
+
+          <p class="form-note">
+            Al hacer clic en «Suscribirme», acepto el <a href="/legal/privacy/" target="_blank" rel="noopener noreferrer">tratamiento de mis datos personales</a>
+            conforme a la política de privacidad.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- PIE DE PÁGINA ==================== -->
+<footer class="footer">
+  <div class="footer-wrapper">
+    
+    <div class="footer-col footer-about">
+      <img src="images/logo.png" alt="Logo del supermercado" class="footer-logo" />
+      <p class="footer-text">
+        En <strong>Mercado</strong> te ofrecemos productos frescos, ecológicos y de la mejor calidad. 
+        Compra online y recibe tus alimentos directamente en casa, con un servicio rápido, responsable y sostenible.
+      </p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook" title="Facebook">
+          <svg class="social-icon"><use href="#icon-facebook"></use></svg>
+        </a>
+        <a href="#" aria-label="Instagram" title="Instagram">
+          <svg class="social-icon"><use href="#icon-instagram"></use></svg>
+        </a>
+        <a href="#" aria-label="Twitter" title="Twitter">
+          <svg class="social-icon"><use href="#icon-twitter"></use></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col footer-links">
+      <h3 class="footer-title">Enlaces rápidos</h3>
+      <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Tienda</a></li>
+        <li><a href="#">Ofertas</a></li>
+        <li><a href="#">Sobre nosotros</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-service">
+      <h3 class="footer-title">Atención al cliente</h3>
+      <ul>
+        <li><a href="#">Información de envío</a></li>
+        <li><a href="#">Devoluciones y reembolsos</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+        <li><a href="#">Política de privacidad</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 Mercado. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!--  PRODUCT MODAL ==================== -->
+<div class="modal micromodal-slide" id="modal-product" aria-hidden="true">
+  <div class="modal__overlay" tabindex="-1" data-micromodal-close>
+    <div class="modal__container" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+      
+      <header class="modal__header">
+        <h2 class="modal__title" id="modal-product-title">Detalles del producto</h2>
+        <button class="modal__close" aria-label="Cerrar" data-micromodal-close></button>
+      </header>
+
+      <main class="modal__content" id="modal-product-content">
+        <div class="modal-product">
+          
+          <div class="modal-product-image">
+            <img src="images/products/frutas/product-1.webp" alt="Producto" id="modal-product-img">
+          </div>
+
+          <div class="modal-product-info">
+            <h3 id="modal-product-name">Naranjas Frescas Premium</h3>
+            <p id="modal-product-desc">
+              Naranjas naturales cultivadas en la región de Valencia, recolectadas a mano en el punto óptimo de maduración.
+              Su sabor dulce y refrescante las hace ideales para zumos, postres o consumo directo.
+            </p>
+
+            <div class="modal-product-meta">
+              <span class="modal-product-weight">Peso neto: 1 kg</span>
+              <span class="modal-product-price">€ 2,40</span>
+            </div>
+
+            <div class="modal-product-details">
+              <h4>Información nutricional (por 100 g)</h4>
+              <ul>
+                <li>Energía: 47 kcal</li>
+                <li>Grasas: 0,1 g</li>
+                <li>Hidratos de carbono: 11,8 g</li>
+                <li>Azúcares: 9,3 g</li>
+                <li>Proteínas: 0,9 g</li>
+                <li>Fibra: 2,4 g</li>
+                <li>Sal: 0 g</li>
+              </ul>
+            </div>
+
+
+            <!-- Botón de añadir -->
+            <div class="modal-product-action">
+              <button class="product-cart" aria-label="Añadir al carrito">
+                <svg width="25" height="25"><use xlink:href="#cart"></use></svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+  </body>
+</html>
